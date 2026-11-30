@@ -1,0 +1,151 @@
+% arch_simple.tex -- compact overview of the S2+S1 fusion network (single column, <= 252 pt wide).
+% Build:  bash build_arch.sh arch_simple      (run from this folder; image paths are relative to it)
+%
+% Layout sketch (units: pt, origin = centre of the S2 row; drawn at final print size, never scaled):
+%
+%   x:   0 ... 38  43.5 | 49.5 ...... 103.5  123.5 |129 .. 155| 160.5  173 .. 201 | 207  214 ...... 248
+%  +33   S2 label (2 lines)       +-- THREASURE-Net band (y -17.5..24) ---------------------+
+%    0   [S2 stack] -------> | [S2 encoder      ] -z_S2-> |[gated ]| -z-> [MLP ]  | ---> [ h-hat ]
+%                            | [+ date attention]         |[fusion]|      [head]  |      colour bar 0-25 m
+%  -29                       +--------- ^ -------------+  |   ^    |  +-----------+
+%                                   t_LiDAR  (x = 86)     |   |    |  orange stem (x 123.5..160.5, up to y 16)
+%  -64   [S1 stack] -------> | [pass attention  ] -z_S1-------o- - - -> [aux.] - - | - -> [h-hat_S1]
+%                            | [+ S1 encoder    ]   "this work" band  [head]       |
+% -100   S1 label (2 lines)                           - - - training only: date dropout (x), aux. head
+%
+% Provenance is shown by region, as in arch_detailed.tex: the blue "THREASURE-Net" band holds the S2 encoder,
+% the date attention and the MLP head; the orange "this work" region holds the S1 branch, the aux. head and,
+% through the stem, the gated fusion. Both regions carry a text label, so this survives grayscale printing.
+% The fusion equation is in the caption (no room for it at >= 6 pt subscripts); the middle band shows the
+% LiDAR-date query t_LiDAR shared by the two attentions.
+\documentclass[border=1pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx,amsmath,bm}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\input{arch_colors.tex}
+
+% YlGn colour ramp 0-25 m (thumbs_info.json "colormap_stops"); TikZ maps 25bp..75bp onto the shaded path.
+\pgfdeclarehorizontalshading{ylgn}{100bp}{%
+  rgb(0bp)=(1,1,0.898); rgb(25bp)=(1,1,0.898);
+  rgb(31.25bp)=(0.9682,0.9881,0.7252); rgb(37.5bp)=(0.8496,0.9406,0.6386);
+  rgb(43.75bp)=(0.676,0.8656,0.5559);  rgb(50bp)=(0.4672,0.7748,0.4728);
+  rgb(56.25bp)=(0.2526,0.6676,0.3627); rgb(62.5bp)=(0.134,0.5151,0.2616);
+  rgb(68.75bp)=(0,0.4041,0.2142);      rgb(75bp)=(0,0.2706,0.1608); rgb(100bp)=(0,0.2706,0.1608)}
+
+% All math labels are 7.5 pt; their subscripts are set at 6 pt (LaTeX default: 5.3 pt), second-level at 5 pt.
+\DeclareMathSizes{7.5}{7.5}{6}{5}
+
+\newlength{\cardw}\setlength{\cardw}{30pt}% input cards, as in arch_detailed.tex
+
+\tikzset{
+  img/.style={inner sep=0pt, outer sep=0pt},
+  thumb/.style={draw=ink2, line width=0.5pt},% thumbnail frames, as in arch_detailed.tex
+  grp/.style={arch/group, line width=0.6pt},% region outlines, as in arch_detailed.tex
+  grouplabel/.style={anchor=south west, inner sep=0pt, font=\archsmall\bfseries, text=ink,
+                     text height=4.6pt, text depth=0pt},
+  sym/.style={font=\archfont, text=ink, inner sep=1pt},
+  lbl/.style={font=\archsmall, text=ink, inner sep=0pt},
+  core/.style={white, line width=0.5pt, dash pattern=on 1.2pt off 1pt},
+}
+% \card{name}{south-west corner}{file}: image first, frame on top (never hidden by the image)
+\newcommand{\card}[3]{%
+  \node[img, anchor=south west] (#1) at (#2) {\includegraphics[width=\cardw]{#3}};
+  \draw[thumb] (#1.south west) rectangle (#1.north east);}
+% 640 m output core on a 1.12 km input card: 24 of 112 px margin = 30 pt x 24/112 = 6.43 pt
+\newcommand{\coresq}[1]{\draw[core] ($(#1.south west)+(6.43,6.43)$) rectangle ($(#1.north east)-(6.43,6.43)$);}
+
+\begin{document}
+% math spacing as in arch_detailed.tex (tighter relations and binary operators at these small sizes)
+\scriptspace=0.1pt
+\thickmuskip=4mu plus 2mu
+\medmuskip=3.5mu plus 1.5mu minus 2mu
+\begin{tikzpicture}[x=1pt, y=1pt, line join=round]
+  \def\rB{-64}% S1 row
+  % region geometry: both bands span x = 43.5..207 and rows -17.5..+24 (6 pt below the blocks, label on top);
+  % the stem spans x = 123.5..160.5 (5.5 pt each side of the fusion node) up to y = 16, leaving an 8 pt bridge
+  \def\bL{43.5}\def\bR{207}\def\bDn{17.5}\def\bUp{24}
+  \def\sL{123.5}\def\sR{160.5}\def\sTop{16}
+
+  % ------------------------------------------------------------ regions (background)
+  \begin{scope}[on background layer]
+    \draw[grp, draw=s2line, fill=s2fill!28!white] (\bL,-\bDn) rectangle (\bR,\bUp);
+    % this work: S1 band + stem around the gated fusion, drawn over the THREASURE-Net band
+    \draw[grp, draw=s1line, fill=s1fill!28!white]
+      (\bL,\rB-\bDn) -- (\bR,\rB-\bDn) -- (\bR,\rB+\bUp) -- (\sR,\rB+\bUp) -- (\sR,\sTop)
+      -- (\sL,\sTop) -- (\sL,\rB+\bUp) -- (\bL,\rB+\bUp) -- cycle;
+  \end{scope}
+
+  % ------------------------------------------------------------ S2 stack (row 0), back -> front
+  % back 07 Jul 2023 | middle 21 Aug 2023, dropped (training-time date dropout: faded, dashed, crossed) | front 10 Oct 2023
+  \card{s2c}{8,-5}{thumbs/s2_rgb_20230707.png}
+  \fill[white] (4,-15) rectangle ++(\cardw,\cardw);
+  \node[img, anchor=south west, opacity=0.30] (s2b) at (4,-15) {\includegraphics[width=\cardw]{thumbs/s2_rgb_20230821.png}};
+  \draw[thumb, arch/train] (s2b.south west) rectangle (s2b.north east);
+  \card{s2a}{0,-25}{thumbs/s2_rgb_20231010.png}
+  \coresq{s2a}
+  \draw[ink, line width=0.7pt] (16,7) -- (22,13) (16,13) -- (22,7);
+  \node[lbl, anchor=base west] at (0,37.4) {S2, $T\le 12$ dates};
+  \node[lbl, anchor=base west] at (0,29.6) {(May--Oct)};
+
+  % ------------------------------------------------------------ S1 stack (row \rB), back -> front
+  % back 21 Jan | middle 20 Jul | front 24 Oct 2023 (VH, relative orbit 81, descending)
+  \card{s1c}{8,\rB-5}{thumbs/s1_vh_20230121T061721.png}
+  \card{s1b}{4,\rB-15}{thumbs/s1_vh_20230720T061726.png}
+  \card{s1a}{0,\rB-25}{thumbs/s1_vh_20231024T061730.png}
+  \coresq{s1a}
+  \node[lbl, anchor=base west] at (0,\rB-32.6) {S1, $P$ passes};
+  \node[lbl, anchor=base west] at (0,\rB-40.4) {(whole year)};
+
+  % ------------------------------------------------------------ encoders and region labels
+  \node[arch/s2, minimum width=54pt, minimum height=23pt] (enc2) at (76.5,0)   {S2 encoder\\+ date attention};
+  \node[arch/s1, minimum width=54pt, minimum height=23pt] (enc1) at (76.5,\rB) {pass attention\\+ S1 encoder};
+  \node[grouplabel] at ($(enc2.north west)+(0,2.5)$) {THREASURE-Net};
+  \node[grouplabel] at ($(enc1.north west)+(0,2.5)$) {this work};
+
+  % ------------------------------------------------------------ fusion, heads, outputs
+  \node[arch/fuse, minimum width=26pt, minimum height=23pt] (fus)  at (142,0)   {gated\\fusion};
+  \node[arch/out,  minimum width=28pt, minimum height=23pt] (head) at (187,0)   {MLP\\head};
+  \node[arch/s1, arch/train, minimum width=28pt, minimum height=23pt] (aux) at (187,\rB) {aux.\\head};
+
+  \node[img] (hout) at (231,0)   {\includegraphics[width=34pt]{thumbs/h_fused.png}};
+  \node[img] (haux) at (231,\rB) {\includegraphics[width=34pt]{thumbs/h_aux.png}};
+  \draw[thumb] (hout.south west) rectangle (hout.north east);
+  \draw[thumb] (haux.south west) rectangle (haux.north east);
+  \node[sym, anchor=south] at (hout.north) {$\hat{h}$};
+  \node[sym, anchor=south] at (haux.north) {$\hat{h}_{\mathrm{S1}}$};
+
+  % colour bar 0-25 m under h-hat
+  \shade[shading=ylgn] ($(hout.south west)+(0,-6)$) rectangle ($(hout.south east)+(0,-3)$);
+  \draw[ink2, line width=0.5pt] ($(hout.south west)+(0,-6)$) rectangle ($(hout.south east)+(0,-3)$);
+  \node[anchor=north west, inner sep=0pt, font=\archsmall, text=ink2] at ($(hout.south west)+(0,-7.5)$) {0};
+  \node[anchor=north east, inner sep=0pt, font=\archsmall, text=ink2] at ($(hout.south east)+(0,-7.5)$) {25\,m};
+
+  % ------------------------------------------------------------ arrows
+  \draw[arch/arrow] (s2c.east |- enc2.west) -- (enc2.west);
+  \draw[arch/arrow] (s1c.east |- enc1.west) -- (enc1.west);
+  \draw[arch/arrow] (enc2.east) -- (fus.west);
+  \node[sym, anchor=south, yshift=1.2pt] at (113.5,0) {$\mathbf{z}_{\mathrm{S2}}$};
+  \draw[arch/arrow] (fus.east) -- (head.west);
+  \node[sym, anchor=south, yshift=1.2pt] at ($(\sR,0)!0.5!(head.west)$) {$\mathbf{z}$};
+  \draw[arch/arrow] (head.east) -- (hout.west);
+  \coordinate (jn) at (fus.south |- enc1.east);
+  \draw[line width=0.6pt, draw=ink2] (enc1.east) -- (jn);
+  \node[sym, anchor=south, yshift=1.2pt] at (113.5,\rB) {$\mathbf{z}_{\mathrm{S1}}$};
+  \draw[arch/arrow] (jn) -- (fus.south);
+  \draw[arch/arrow, arch/train] (jn) -- (aux.west);
+  \draw[arch/arrow, arch/train] (aux.east) -- (haux.west);
+  \fill[ink2] (jn) circle (1.1pt);
+
+  % LiDAR-date query shared by the date attention and the pass attention: centred in the gap between the two
+  % bands, arrows under / over the word "attention" of both boxes
+  \node[sym] (tl) at (86,{(-\bDn+\rB+\bUp)/2}) {$t_{\mathrm{LiDAR}}$};
+  \draw[arch/arrow] (tl.north) -- (tl.north |- enc2.south);
+  \draw[arch/arrow] (tl.south) -- (tl.south |- enc1.north);
+
+  % key for the dashed (training-only) parts
+  \node[anchor=base east, inner sep=0pt, font=\archsmall, text=ink2] (leg) at (248,\rB-32.6)
+       {training only: date dropout ($\times$), aux.\ head};
+  \draw[arch/train, line width=0.6pt, draw=ink2] ($(leg.base west)+(-20,1.9)$) -- ++(18,0);
+\end{tikzpicture}
+\end{document}

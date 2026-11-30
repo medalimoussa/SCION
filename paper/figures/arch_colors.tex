@@ -1,0 +1,39 @@
+% Shared colours, fonts and base TikZ styles for the architecture figures (arch_detailed.tex, arch_simple.tex).
+% Read-only for the figure files: put figure-specific styles in the figure file itself.
+% Palette: same hues as the earlier matplotlib figures (blue = Sentinel-2 path, orange = Sentinel-1 path,
+% green = fusion, warm grey = outputs/neutral); fills are light so black text keeps full contrast.
+\definecolor{ink}{HTML}{1F1F1E}
+\definecolor{ink2}{HTML}{4A4A45}
+\definecolor{muted}{HTML}{85857E}
+\definecolor{rulecol}{HTML}{B9B8B0}
+\definecolor{s2fill}{HTML}{DCEBFB}
+\definecolor{s2line}{HTML}{2A78D6}
+\definecolor{s2dark}{HTML}{1B4F8F}
+\definecolor{s1fill}{HTML}{FDE3D6}
+\definecolor{s1line}{HTML}{EB6834}
+\definecolor{s1dark}{HTML}{A8431B}
+\definecolor{fusefill}{HTML}{D9F2E8}
+\definecolor{fuseline}{HTML}{1BAF7A}
+\definecolor{fusedark}{HTML}{11704F}
+\definecolor{outfill}{HTML}{EFEEEA}
+\definecolor{neutralline}{HTML}{85857E}
+\definecolor{gatecol}{HTML}{6A51A3}% Matplotlib "Purples" at 0.75, matches thumbs/gate.png
+
+% Font sizes at final print size (do not scale the figures afterwards).
+\providecommand{\archfont}{\fontsize{7.5}{9}\selectfont}
+\providecommand{\archsmall}{\fontsize{6.5}{7.8}\selectfont}
+\providecommand{\archtiny}{\fontsize{6}{7}\selectfont}
+\providecommand{\archtitle}{\fontsize{8}{9.6}\selectfont\bfseries}
+
+\tikzset{
+  arch/block/.style={rounded corners=2pt, draw, line width=0.6pt, align=center, inner sep=2.5pt,
+                     font=\archfont, text=ink},
+  arch/s2/.style={arch/block, fill=s2fill, draw=s2line},
+  arch/s1/.style={arch/block, fill=s1fill, draw=s1line},
+  arch/fuse/.style={arch/block, fill=fusefill, draw=fuseline},
+  arch/out/.style={arch/block, fill=outfill, draw=neutralline},
+  arch/arrow/.style={-{Stealth[length=3.6pt, width=2.8pt]}, line width=0.6pt, draw=ink2},
+  arch/shape/.style={font=\archsmall, text=ink2, inner sep=1pt},
+  arch/train/.style={dash pattern=on 2.2pt off 1.4pt},
+  arch/group/.style={rounded corners=3pt, line width=0.5pt, inner sep=4pt},
+}

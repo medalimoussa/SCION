@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the paper below."
+title: "SCION: code for 'What Sentinel-1 Adds to Dense Sentinel-2 Time Series for Canopy Height Mapping'"
+type: software
+authors:
+  - family-names: Alimoussa
+    given-names: Mohamed
+    orcid: "https://orcid.org/0000-0003-2490-8681"
+  - family-names: Bouzaouit
+    given-names: Adnane
+license: MIT
+repository-code: "https://github.com/medalimoussa/SCION"
+preferred-citation:
+  type: unpublished
+  title: "What Sentinel-1 Adds to Dense Sentinel-2 Time Series for Canopy Height Mapping"
+  authors:
+    - family-names: Alimoussa
+      given-names: Mohamed
+      orcid: "https://orcid.org/0000-0003-2490-8681"
+    - family-names: Bouzaouit
+      given-names: Adnane
+  year: 2026
+  notes: "To be submitted to IEEE Transactions on Geoscience and Remote Sensing."

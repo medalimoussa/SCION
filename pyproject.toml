@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "scion-canopy-height"
+version = "0.1.0"
+description = "SCION: a Sentinel-1 branch grafted onto a Sentinel-2 time-series canopy-height model"
+readme = "README.md"
+authors = [{ name = "Mohamed Alimoussa" }, { name = "Adnane Bouzaouit" }]
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.4",
+    "numpy>=1.26",
+    "scipy",
+    "einops",
+    "rasterio",
+    "shapely",
+    "pyproj",
+    "requests",
+    "pillow",
+    "pystac-client",
+    "planetary-computer",
+    "matplotlib",
+]
+
+[project.urls]
+Repository = "https://github.com/medalimoussa/SCION"
+
+[tool.setuptools]
+packages = ["chm"]

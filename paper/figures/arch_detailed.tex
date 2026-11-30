@@ -1,0 +1,269 @@
+% Detailed architecture figure (Methods section, full text width, figure*).
+% THREASURE-Net Sentinel-2 trunk (prior work) + Sentinel-1 branch, gated residual fusion and auxiliary S1-only head
+% (this work). Build: bash build_arch.sh arch_detailed  (pdflatex, TeX Live 2022, offline).
+% Drawn at final print size (1 unit = 1 pt); never scale this picture.
+%
+% ---------------------------------------------------------------------------------------------------------
+% Layout grid (pt).  x = 0 at the left edge of the input stacks, y = 0 near the bottom edge.
+%   Lanes:   S2 lane y = \yA (172), middle band y = \yM (112; t_LiDAR), fusion row y = \yF (108), S1 lane y = \yB (52).
+%   Columns: input stacks 0-48 (30-pt frames, offsets 9/6.5 pt, front frame right-most) | input arrow 48-96 |
+%            C1 96-163 (encoder stack: front block 96-156 + two copies / pass tokens 96-163) |
+%            PE add (x = 185) + arrow 163-207 | C2 207-269 (temporal attention, both lanes, centre 238) |
+%            S1: arrow 269-298, light RDB 298-348, arrow 348-356, bilinear x2 356-368, z_S1 368-386 (branch at 386),
+%                dashed arrow 386-404, aux head 404-444 |
+%            S2: z_S2 arrow 269-368.5 (branch at 338), residual add at x = 373, MLP head 392-444 |
+%            output column: thumbnails 452-486 (34 pt), labels 489-512.
+%   Middle band: S2-date dropout note (x = 0-121, centred on \yF), t_LiDAR node (x = 238), gate map 294-324 with its
+%                bar at 286-289, fusion block 331.5-414.5 x 85.5-130.5 (its residual Delta z goes up to the add).
+%   Group outlines: trunk = rectangle [51.5,448] x [140,210];
+%                   S1 (this work) = [51.5,448] x [29,85] + raised part [266,448] x [85,137]
+%                   + one tower [360,382] x [137,184.5] around the residual add, drawn over the trunk so that the S2
+%                   lane crosses only the tower's two walls; tints pre-mixed with white (no PDF transparency).
+%   Bottom strip (y < 29): Sentinel-1 input label (x = 0-65), "training only" legend (x = 150-202),
+%                          loss definitions (x = 285-512), bottoms aligned near y = -3.5.
+% ---------------------------------------------------------------------------------------------------------
+\documentclass[border=1pt]{standalone}
+\usepackage{newtxtext,newtxmath}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{bm}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc,fit,backgrounds,shapes.geometric,decorations.pathreplacing}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\input{arch_colors.tex}
+
+% Subscripts of the 6/6.5/7.5 pt math at 5/5/5.5 pt instead of LaTeX's default ratio (as in arch_simple.tex).
+\DeclareMathSizes{6}{6}{5}{4}
+\DeclareMathSizes{6.5}{6.5}{5}{4}
+\DeclareMathSizes{7.5}{7.5}{5.5}{4.5}
+
+% ---- colour-bar stops (thumbs_info.json: "colormap_stops" YlGn 0-25 m, "gate_colormap_stops" Purples 0.3-0.9)
+\definecolor{yg0}{rgb}{1.0,1.0,0.898}
+\definecolor{yg1}{rgb}{0.9682,0.9881,0.7252}
+\definecolor{yg2}{rgb}{0.8496,0.9406,0.6386}
+\definecolor{yg3}{rgb}{0.676,0.8656,0.5559}
+\definecolor{yg4}{rgb}{0.4672,0.7748,0.4728}
+\definecolor{yg5}{rgb}{0.2526,0.6676,0.3627}
+\definecolor{yg6}{rgb}{0.134,0.5151,0.2616}
+\definecolor{yg7}{rgb}{0.0,0.4041,0.2142}
+\definecolor{yg8}{rgb}{0.0,0.2706,0.1608}
+\definecolor{pu0}{rgb}{0.9882,0.9843,0.9922}
+\definecolor{pu1}{rgb}{0.9369,0.9291,0.9606}
+\definecolor{pu2}{rgb}{0.854,0.854,0.9211}
+\definecolor{pu3}{rgb}{0.7359,0.7396,0.8618}
+\definecolor{pu4}{rgb}{0.6178,0.6021,0.7835}
+\definecolor{pu5}{rgb}{0.5003,0.4868,0.7276}
+\definecolor{pu6}{rgb}{0.4137,0.3138,0.6374}
+\definecolor{pu7}{rgb}{0.3272,0.1487,0.5588}
+\definecolor{pu8}{rgb}{0.2471,0.0,0.4902}
+% horizontal height bar, 34 pt x 3 pt; vertical gate bar, 3 pt x 30 pt (natural size, inserted with \pgfuseshading)
+\pgfdeclarehorizontalshading{ylgnbar}{3pt}{color(0pt)=(yg0); color(4.25pt)=(yg1); color(8.5pt)=(yg2);
+  color(12.75pt)=(yg3); color(17pt)=(yg4); color(21.25pt)=(yg5); color(25.5pt)=(yg6); color(29.75pt)=(yg7);
+  color(34pt)=(yg8)}
+\pgfdeclareverticalshading{purplesbar}{3pt}{color(0pt)=(pu0); color(3.75pt)=(pu1); color(7.5pt)=(pu2);
+  color(11.25pt)=(pu3); color(15pt)=(pu4); color(18.75pt)=(pu5); color(22.5pt)=(pu6); color(26.25pt)=(pu7);
+  color(30pt)=(pu8)}
+
+% ---- figure-specific styles (base styles come from arch_colors.tex)
+\tikzset{
+  thumb/.style={line width=0.5pt},
+  shp/.style={font=\archtiny, text=ink2, inner sep=0.8pt},
+  lbl/.style={font=\archsmall, text=ink2, inner sep=1pt, align=center},
+  grp/.style={arch/group},
+  addnode/.style={circle, line width=0.6pt, minimum size=8pt, inner sep=0pt},
+  trainarrow/.style={arch/arrow, arch/train},
+}
+% block text: title (7.5 pt, ink) + detail lines (6.5 pt, ink2)
+\newcommand{\bt}[1]{{\archfont\color{ink}#1}}
+\newcommand{\dl}[1]{{\archsmall\color{ink2}#1}}
+% multiplication sign of the tensor shapes (text mode)
+\newcommand{\x}{\kern0.15pt\texttimes\kern0.15pt}
+
+\def\yA{172}
+\def\yM{112}
+\def\yF{108}
+\def\yB{52}
+
+\begin{document}
+\scriptspace=0.1pt
+\thickmuskip=4mu plus 2mu
+\medmuskip=3.5mu plus 1.5mu minus 2mu
+\begin{tikzpicture}[x=1pt, y=1pt, line cap=round, line join=round]
+
+% =========================================================================================== group outlines
+\begin{pgfonlayer}{background}
+  % THREASURE-Net: S2 path and head
+  \draw[grp, draw=s2line, fill=s2fill!28!white] (51.5,140) rectangle (448,210);
+  % this work: S1 lane + raised part (gate map, fusion block) + one tower around the residual add (drawn last, so
+  % its tint hides the trunk's bottom edge inside the tower)
+  \draw[grp, draw=s1line, fill=s1fill!28!white]
+    (51.5,29) -- (448,29) -- (448,137) -- (382,137) -- (382,184.5) -- (360,184.5) -- (360,137) -- (266,137)
+    -- (266,85) -- (51.5,85) -- cycle;
+\end{pgfonlayer}
+\node[anchor=north west, font=\archtitle, text=ink, inner sep=0pt] at (55.5,207) {THREASURE-Net (prior work)};
+\node[anchor=north west, font=\archtitle, text=ink, inner sep=0pt] at (55.5,82) {S1 branch and fusion (this work)};
+
+% =========================================================================================== S2 input stack
+% back: 10 Oct 2023 | middle: 21 Aug 2023 (dropped: faded, dashed, crossed) | front: 7 Jul 2023 (arrow leaves it)
+\node[inner sep=0pt] at (15,\yA+13) {\includegraphics[width=30pt]{thumbs/s2_rgb_20231010.png}};
+\draw[thumb, draw=s2line] (0,\yA-2) rectangle (30,\yA+28);
+\fill[white] (9,\yA-8.5) rectangle (39,\yA+21.5);
+\node[inner sep=0pt, opacity=0.30] at (24,\yA+6.5) {\includegraphics[width=30pt]{thumbs/s2_rgb_20230821.png}};
+\draw[thumb, draw=ink2, arch/train] (9,\yA-8.5) rectangle (39,\yA+21.5);
+\draw[ink, line width=0.7pt] (10.9,\yA+3.9) -- (16.1,\yA+9.1) (10.9,\yA+9.1) -- (16.1,\yA+3.9);
+\node[inner sep=0pt] at (33,\yA) {\includegraphics[width=30pt]{thumbs/s2_rgb_20230707.png}};
+\draw[thumb, draw=s2line] (18,\yA-15) rectangle (48,\yA+15);
+\draw[white, line width=0.5pt] (24.43,\yA-8.57) rectangle (41.57,\yA+8.57);% 640-m core
+% label under the stack (first two lines stay left of the trunk outline at x = 51.5)
+\node[anchor=north west, align=left, inner sep=0pt, font=\archsmall, text=ink2] at (0,\yA-18)
+  {\bt{Sentinel-2 L2A}\\$\mathbf{X}$: $T\le 12$ dates\\10 bands, May--Oct};
+
+% =========================================================================================== S1 input stack
+% back: 24 Oct 2023 | middle: 20 Jul 2023 | front: 21 Jan 2023 (VH, dB, relative orbit 81, descending)
+\node[inner sep=0pt] at (15,\yB+13) {\includegraphics[width=30pt]{thumbs/s1_vh_20231024T061730.png}};
+\draw[thumb, draw=s1line] (0,\yB-2) rectangle (30,\yB+28);
+\node[inner sep=0pt] at (24,\yB+6.5) {\includegraphics[width=30pt]{thumbs/s1_vh_20230720T061726.png}};
+\draw[thumb, draw=s1line] (9,\yB-8.5) rectangle (39,\yB+21.5);
+\node[inner sep=0pt] at (33,\yB) {\includegraphics[width=30pt]{thumbs/s1_vh_20230121T061721.png}};
+\draw[thumb, draw=s1line] (18,\yB-15) rectangle (48,\yB+15);
+\draw[white, line width=0.5pt] (24.43,\yB-8.57) rectangle (41.57,\yB+8.57);% 640-m core
+\node[anchor=north west, align=left, inner sep=0pt, font=\archsmall, text=ink2] at (0,\yB-18)
+  {\bt{Sentinel-1 RTC}\\$\mathbf{S}$: $P$ passes, whole year\\VV, VH, VH$-$VV (dB)\\per pass: $d_p$, $r_p$, $o_p$\\
+   + per-pixel validity mask};
+
+% =========================================================================================== S2 lane (trunk)
+\draw[arch/arrow] (48,\yA) -- (96,\yA);
+\node[shp, anchor=south] at (74,\yA+1) {\textit{T}\x10\x112\x112};
+\node[shp, anchor=north] at (74,\yA-1) {10\,m};
+% spectral encoder, drawn as a stack of copies (one per date, shared weights)
+\draw[arch/s2] (103,\yA-11) rectangle (163,\yA+23);
+\draw[arch/s2] (99.5,\yA-14) rectangle (159.5,\yA+20);
+\node[arch/s2, minimum width=60pt, minimum height=34pt, inner sep=1.5pt] (enc) at (126,\yA)
+  {\bt{Spectral encoder}\\[-1pt]\dl{4 RDBs, 4 layers}\\[-1pt]\dl{$\mathbf{E}_i=f_{\mathrm{RDB}}(\mathbf{X}_i)$}};
+\node[lbl, anchor=north] at (126,\yA-19) {\textit{shared weights}};
+% date encoding (white add)
+\node[addnode, draw=ink2, fill=white] (pe) at (185,\yA) {};
+\draw[ink2, line width=0.6pt] (182.6,\yA) -- (187.4,\yA) (185,\yA-2.4) -- (185,\yA+2.4);
+\draw[arch/arrow] (163,\yA) -- (pe.west);
+\draw[arch/arrow] (pe.east) -- (207,\yA);
+\node[shp, anchor=south] at (185,\yA+6.5) {\textit{T}\x64\x112\x112};
+\node[lbl, anchor=north] (pelbl) at (185,\yA-19) {$\mathrm{PE}(t_i)$};
+\draw[arch/arrow] (pelbl.north) -- (pe.south);
+% temporal attention with the LiDAR-date query (query arrow from t_LiDAR below)
+\node[arch/s2, minimum width=62pt, minimum height=38pt, inner sep=1.5pt] (tq) at (238,\yA)
+  {\bt{Temporal attention}\\[-1pt]\dl{over the $T$ dates}\\[-1pt]\dl{4 heads, $d_k{=}16$}\\[-1pt]
+   \dl{missing dates masked}};
+% z_S2 -> residual add (green, this work) -> head
+\node[addnode, draw=fuseline, fill=fusefill, minimum size=9pt] (fadd) at (373,\yA) {};
+\draw[fusedark, line width=0.6pt] (370.3,\yA) -- (375.7,\yA) (373,\yA-2.7) -- (373,\yA+2.7);
+\draw[arch/arrow] (tq.east) -- (fadd.west);
+\node[shp, anchor=south] at (300,\yA+1) {64\x112\x112};
+\node[lbl, anchor=south] at (327,\yA+0.5) {$\mathbf{z}_{\mathrm{S2}}$};
+\node[arch/out, minimum width=52pt, minimum height=30pt, inner sep=1.5pt] (head) at (418,\yA)
+  {\bt{MLP head}\\[-1pt]\dl{per pixel}\\[-1pt]\dl{hidden 64, 128, 64}};
+\draw[arch/arrow] (fadd.east) -- (head.west);
+\node[lbl, anchor=south, inner sep=0.5pt] at (386.6,\yA+0.6) {$\mathbf{z}$};
+\draw[arch/arrow] (head.north) -- ++(0,8) node[lbl, anchor=south, inner sep=0.5pt] {veg.\ logit};
+\draw[arch/arrow] (head.east) -- (452,\yA);
+
+% =========================================================================================== S1 lane (this work)
+\draw[arch/arrow] (48,\yB) -- (96,\yB);
+\node[shp, anchor=south] at (74,\yB+1) {\textit{P}\x3\x56\x56};
+\node[shp, anchor=north] at (74,\yB-1) {20\,m};
+\node[arch/s1, minimum width=67pt, minimum height=30pt, inner sep=1.5pt] (tok) at (129.5,\yB)
+  {\bt{Pass tokens}\\[-1pt]\dl{$\mathbf{e}_p=\mathbf{W}_{\!e}\mathbf{s}_p+\mathrm{PE}(d_p)$}\\[-1pt]
+   \dl{$+\,\mathbf{E}_{\mathrm{orb}}[r_p]+\mathbf{E}_{\mathrm{dir}}[o_p]$}};
+\draw[arch/arrow] (tok.east) -- (207,\yB);
+\node[shp, anchor=south] at (185,\yB+1) {\textit{P}\x64\x56\x56};
+\node[arch/s1, minimum width=62pt, minimum height=38pt, inner sep=1.5pt] (s1a) at (238,\yB)
+  {\bt{Temporal attention}\\[-1pt]\dl{over the $P$ passes}\\[-1pt]\dl{4 heads, $d_k{=}16$}\\[-1pt]
+   \dl{no-data passes masked}};
+\draw[arch/arrow] (s1a.east) -- (298,\yB);
+\node[shp, anchor=south] at (283.5,\yB+1) {64\x56\x56};
+\node[lbl, anchor=north] at (283.5,\yB-1) {$\mathbf{a}$};
+\node[arch/s1, minimum width=50pt, minimum height=30pt, inner sep=1.5pt] (rdb) at (323,\yB)
+  {\bt{Light RDB-Net}\\[-1pt]\dl{2 RDBs, 3 layers}\\[-1pt]\dl{at 20\,m}};
+% bilinear x2 upsampling (trapezoid widening to the right)
+\draw[arch/arrow] (rdb.east) -- (356,\yB);
+\draw[fill=s1fill, draw=s1line, line width=0.6pt] (356,\yB-6) -- (368,\yB-11) -- (368,\yB+11) -- (356,\yB+6) -- cycle;
+\node[shp, text=ink] at (362,\yB) {\x2};
+\node[lbl, anchor=south, inner sep=0.5pt] at (362,\yB+11.5) {bilinear};
+% z_S1: to the fusion block (up) and to the auxiliary head (right, training only)
+\draw[line width=0.6pt, draw=ink2] (368,\yB) -- (386,\yB);
+\draw[trainarrow] (386,\yB) -- (404,\yB);
+\fill[ink2] (386,\yB) circle (1.1pt);
+\node[shp, anchor=north, align=center] at (386,\yB-1.5) {64\x112\x112\\10\,m};
+\node[lbl, anchor=south] at (377,\yB+0.5) {$\mathbf{z}_{\mathrm{S1}}$};
+\node[arch/out, arch/train, minimum width=40pt, minimum height=30pt, inner sep=1.5pt] (aux) at (424,\yB)
+  {\bt{Aux.\ head}\\[-1pt]\dl{S1 only}\\[-1pt]\dl{3\x\ conv 1\x1}};
+\draw[trainarrow] (aux.east) -- (452,\yB);
+
+% =========================================================================================== middle band
+% LiDAR-date query, shared design (each attention has its own weights)
+\node[arch/out, inner sep=1.5pt] (tl) at (238,\yM) {$t_{\mathrm{LiDAR}}$\\[-1pt]{\archtiny\color{ink2}LiDAR flight day}};
+\draw[arch/arrow] (tl.north) -- (tq.south);
+\draw[arch/arrow] (tl.south) -- (s1a.north);
+\node[lbl, anchor=west] at (241,\yA-25.5) {$\mathbf{q}_{\mathrm{S2}}=\mathrm{PE}_q(t_{\mathrm{LiDAR}})$};
+\node[lbl, anchor=west] at (241,\yB+25) {$\mathbf{q}_{\mathrm{S1},h}=\mathrm{PE}_q(t_{\mathrm{LiDAR}})+\mathbf{q}_{\mathrm{off},h}$};
+% gated residual fusion: the block computes the residual Delta z, the green add forms z = z_S2 + Delta z
+\node[arch/fuse, minimum width=83pt, minimum height=45pt, inner sep=1.5pt] (fuse) at (373,\yF)
+  {\bt{Gated residual fusion}\\[-1pt]
+   \dl{$\mathbf{g}=\sigma(\mathbf{W}_{\mathrm{g}}[\mathbf{z}_{\mathrm{S2}};\mathbf{z}_{\mathrm{S1}}])$}\\[-1pt]
+   \dl{$\Delta\mathbf{z}=\tanh(\alpha)\,\mathbf{g}\odot\mathbf{W}_{\mathrm{v}}\mathbf{z}_{\mathrm{S1}}$}\\[-1pt]
+   \dl{$\alpha_0=0.01$}\\[-1pt]
+   \dl{$\mathbf{z}=\mathbf{z}_{\mathrm{S2}}+\Delta\mathbf{z}$ ($\oplus$ above)}};
+\draw[arch/arrow] (338,\yA) -- (338,\yF+22.5);
+\fill[ink2] (338,\yA) circle (1.1pt);
+\draw[arch/arrow] (386,\yB) -- (386,\yF-22.5);
+\draw[arch/arrow] (373,\yF+22.5) -- (fadd.south);
+\node[lbl, anchor=east] at (371.6,152) {$\Delta\mathbf{z}$};
+% mean gate map with its colour bar (Purples 0.3-0.9)
+\node[inner sep=0pt] (gmap) at (309,\yF) {\includegraphics[width=30pt]{thumbs/gate.png}};
+\draw[thumb, draw=neutralline] (294,\yF-15) rectangle (324,\yF+15);
+\node[lbl, anchor=south] at (309,\yF+15.5) {mean gate $\bar{g}$};
+\draw[ink2, line width=0.5pt, densely dotted] (324,\yF) -- (331.5,\yF);
+\node[inner sep=0pt, anchor=south west] at (286,\yF-15) {\pgfuseshading{purplesbar}};
+\draw[neutralline, line width=0.5pt] (286,\yF-15) rectangle (289,\yF+15);
+\node[shp, anchor=east] at (285.5,\yF+14) {0.9};
+\node[shp, anchor=east] at (285.5,\yF-14) {0.3};
+
+% =========================================================================================== outputs, target, losses
+\node[inner sep=0pt] (hf) at (469,\yA) {\includegraphics[width=34pt]{thumbs/h_fused.png}};
+\draw[thumb, draw=neutralline] (452,\yA-17) rectangle (486,\yA+17);
+\node[inner sep=0pt] (yt) at (469,\yM) {\includegraphics[width=34pt]{thumbs/h_lidar.png}};
+\draw[thumb, draw=neutralline] (452,\yM-17) rectangle (486,\yM+17);
+\node[inner sep=0pt] (ha) at (469,\yB) {\includegraphics[width=34pt]{thumbs/h_aux.png}};
+\draw[thumb, draw=neutralline, arch/train] (452,\yB-17) rectangle (486,\yB+17);
+\node[anchor=west, align=left, inner sep=0pt, font=\archtiny, text=ink2] at (489,\yA)
+  {{\archfont\color{ink}$\hat{h}$}\\64\x64\\core};
+\node[anchor=west, align=left, inner sep=0pt, font=\archtiny, text=ink2] at (489,\yM)
+  {{\archfont\color{ink}$\mathbf{Y}$}\\LiDAR\\HD};
+\node[anchor=west, align=left, inner sep=0pt] at (489,\yB) {{\archfont\color{ink}$\hat{h}_{\mathrm{S1}}$}};
+\draw[ink2, line width=0.6pt, arch/train] (469,\yA-17) -- (469,\yM+17);
+\draw[ink2, line width=0.6pt, arch/train] (469,\yM-17) -- (469,\yB+17);
+\node[lbl, anchor=west] at (471,\yA/2+\yM/2) {$\mathcal{L}_{\mathrm{main}}$};
+\node[lbl, anchor=west] at (471,\yM/2+\yB/2) {$\mathcal{L}_{\mathrm{aux}}$};
+% height colour bar (YlGn, 0-25 m) above the output column, ticks flush with the bar ends
+\node[inner sep=0pt, anchor=south west] at (452,\yA+21) {\pgfuseshading{ylgnbar}};
+\draw[neutralline, line width=0.5pt] (452,\yA+21) rectangle (486,\yA+24);
+\node[shp, anchor=south west, inner sep=0pt] at (452,\yA+25.2) {0};
+\node[shp, anchor=south east, inner sep=0pt] at (486,\yA+25.2) {25\,m};
+
+% legend + loss definitions (bottom strip)
+\node[draw=neutralline, arch/train, line width=0.6pt, rounded corners=2pt, fill=outfill, align=left,
+      font=\archsmall, text=ink, inner sep=2.5pt, anchor=south east] (loss) at (512,-3.5)
+  {$\mathcal{L}=\mathcal{L}_{\mathrm{main}}+0.5\,\mathcal{L}_{\mathrm{aux}}$,\quad
+   $\mathcal{L}_{\mathrm{main}}=\text{patch-MAE}+0.33\,\text{WGDL}+\text{BCE}(\text{veg.\ logit},\mathbf{Y}{>}0)$\\
+   $\mathcal{L}_{\mathrm{aux}}=\text{patch-MAE}+0.33\,\text{WGDL}$,\quad all losses on the 64\x64 core};
+\draw[ink2, line width=0.6pt, arch/train] (150,0 |- loss.center) -- (166.6,0 |- loss.center);% 4.6 dash periods
+\node[lbl, anchor=west] at (168.6,0 |- loss.center) {training only};
+
+% S2-date dropout note (training variant, this work), centred between the S2 label and the S1 outline
+\node[draw=ink2, arch/train, line width=0.5pt, rounded corners=2pt, align=left, font=\archsmall, text=ink2,
+      inner sep=2pt, anchor=west] at (0,\yF)
+  {{\color{ink}S2-date dropout} (this work, training variant):\\keep $k\sim\mathcal{U}\{1,\dots,12\}$ dates per sample,\\
+   mask the others (greyed, crossed)};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,1944 @@
+{
+ "description": "Every Sentinel-1 RTC pass of 2022 over the Bouconne grid, at 20 m, one 2-band GeoTIFF per pass.\nSource: Planetary Computer sentinel-1-rtc (gamma0 RTC, linear power, 10 m). Each pass (= day + relative\norbit; slices merged) is warped onto the Bouconne grid at 20 m (EPSG:32631, x 347680-367680,\ny 4825060-4845060, 1000x1000) with AVERAGE resampling in linear power, then converted to dB.\nStored as int16 dB x100, nodata -32768, bands VV, VH. Passes covering < 30 % of the grid are dropped.",
+ "grid": {
+  "crs": "EPSG:32631",
+  "xmin": 347680,
+  "xmax": 367680,
+  "ymin": 4825060,
+  "ymax": 4845060,
+  "res": 20,
+  "width": 1000,
+  "height": 1000
+ },
+ "encoding": "int16 = round(10*log10(gamma0_linear)*100), nodata -32768; band1 VV, band2 VH",
+ "resampling": "average of 10 m linear gamma0 into 20 m cells (WarpedVRT), then dB",
+ "incidence_angle_note": "absent: the sentinel-1-rtc STAC items carry no incidence-angle property and no incidence/angle asset (assets: vv, vh, tilejson, rendered_preview)",
+ "min_coverage": 0.3,
+ "n_items": 120,
+ "n_passes_found": 120,
+ "n_passes_kept": 120,
+ "n_dropped": 0,
+ "passes": [
+  {
+   "datetime": "2022-01-04T06:01:19.820415Z",
+   "date": "2022-01-04",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220104T060107_20220104T060132_041307_04E90C_rtc"
+   ],
+   "file": "S1_20220104T060119_R110.tif",
+   "vv_db_median": -8.27,
+   "vh_db_median": -14.96
+  },
+  {
+   "datetime": "2022-01-05T17:47:43.309040Z",
+   "date": "2022-01-05",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220105T174730_20220105T174755_041329_04E9D0_rtc"
+   ],
+   "file": "S1_20220105T174743_R132.tif",
+   "vv_db_median": -8.05,
+   "vh_db_median": -14.78
+  },
+  {
+   "datetime": "2022-01-09T06:09:29.689897Z",
+   "date": "2022-01-09",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3612,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220109T060917_20220109T060942_041380_04EB79_rtc"
+   ],
+   "file": "S1_20220109T060929_R008.tif",
+   "vv_db_median": -7.11,
+   "vh_db_median": -13.91
+  },
+  {
+   "datetime": "2022-01-10T17:55:53.792088Z",
+   "date": "2022-01-10",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5513,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220110T175541_20220110T175606_041402_04EC3D_rtc"
+   ],
+   "file": "S1_20220110T175553_R030.tif",
+   "vv_db_median": -8.01,
+   "vh_db_median": -13.9
+  },
+  {
+   "datetime": "2022-01-16T06:01:19.423070Z",
+   "date": "2022-01-16",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220116T060106_20220116T060131_041482_04EEC3_rtc"
+   ],
+   "file": "S1_20220116T060119_R110.tif",
+   "vv_db_median": -9.77,
+   "vh_db_median": -16.76
+  },
+  {
+   "datetime": "2022-01-17T17:47:42.867483Z",
+   "date": "2022-01-17",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220117T174730_20220117T174755_041504_04EF85_rtc"
+   ],
+   "file": "S1_20220117T174742_R132.tif",
+   "vv_db_median": -8.43,
+   "vh_db_median": -14.98
+  },
+  {
+   "datetime": "2022-01-21T06:09:28.983720Z",
+   "date": "2022-01-21",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3589,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220121T060916_20220121T060941_041555_04F134_rtc"
+   ],
+   "file": "S1_20220121T060928_R008.tif",
+   "vv_db_median": -8.18,
+   "vh_db_median": -15.0
+  },
+  {
+   "datetime": "2022-01-22T17:55:53.118036Z",
+   "date": "2022-01-22",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5553,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220122T175540_20220122T175605_041577_04F1FB_rtc"
+   ],
+   "file": "S1_20220122T175553_R030.tif",
+   "vv_db_median": -9.25,
+   "vh_db_median": -15.61
+  },
+  {
+   "datetime": "2022-01-28T06:01:18.889054Z",
+   "date": "2022-01-28",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220128T060106_20220128T060131_041657_04F4B1_rtc"
+   ],
+   "file": "S1_20220128T060118_R110.tif",
+   "vv_db_median": -9.5,
+   "vh_db_median": -16.26
+  },
+  {
+   "datetime": "2022-01-29T17:47:42.382835Z",
+   "date": "2022-01-29",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220129T174729_20220129T174754_041679_04F573_rtc"
+   ],
+   "file": "S1_20220129T174742_R132.tif",
+   "vv_db_median": -8.83,
+   "vh_db_median": -15.47
+  },
+  {
+   "datetime": "2022-02-02T06:09:28.364624Z",
+   "date": "2022-02-02",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3587,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220202T060915_20220202T060940_041730_04F733_rtc"
+   ],
+   "file": "S1_20220202T060928_R008.tif",
+   "vv_db_median": -7.78,
+   "vh_db_median": -14.37
+  },
+  {
+   "datetime": "2022-02-03T17:55:52.462446Z",
+   "date": "2022-02-03",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5582,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220203T175539_20220203T175604_041752_04F7EB_rtc"
+   ],
+   "file": "S1_20220203T175552_R030.tif",
+   "vv_db_median": -9.07,
+   "vh_db_median": -15.21
+  },
+  {
+   "datetime": "2022-02-09T06:01:18.539152Z",
+   "date": "2022-02-09",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220209T060106_20220209T060131_041832_04FAD0_rtc"
+   ],
+   "file": "S1_20220209T060118_R110.tif",
+   "vv_db_median": -9.46,
+   "vh_db_median": -16.19
+  },
+  {
+   "datetime": "2022-02-10T17:47:42.158031Z",
+   "date": "2022-02-10",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220210T174729_20220210T174754_041854_04FB8F_rtc"
+   ],
+   "file": "S1_20220210T174742_R132.tif",
+   "vv_db_median": -8.65,
+   "vh_db_median": -15.32
+  },
+  {
+   "datetime": "2022-02-14T06:09:28.456995Z",
+   "date": "2022-02-14",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3553,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220214T060915_20220214T060940_041905_04FD4E_rtc"
+   ],
+   "file": "S1_20220214T060928_R008.tif",
+   "vv_db_median": -7.06,
+   "vh_db_median": -13.84
+  },
+  {
+   "datetime": "2022-02-15T17:55:52.486274Z",
+   "date": "2022-02-15",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5565,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220215T175539_20220215T175604_041927_04FE13_rtc"
+   ],
+   "file": "S1_20220215T175552_R030.tif",
+   "vv_db_median": -8.38,
+   "vh_db_median": -14.59
+  },
+  {
+   "datetime": "2022-02-21T06:01:18.448422Z",
+   "date": "2022-02-21",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220221T060105_20220221T060130_042007_0500E3_rtc"
+   ],
+   "file": "S1_20220221T060118_R110.tif",
+   "vv_db_median": -8.81,
+   "vh_db_median": -15.23
+  },
+  {
+   "datetime": "2022-02-22T17:47:42.068323Z",
+   "date": "2022-02-22",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220222T174729_20220222T174754_042029_0501A7_rtc"
+   ],
+   "file": "S1_20220222T174742_R132.tif",
+   "vv_db_median": -8.28,
+   "vh_db_median": -14.95
+  },
+  {
+   "datetime": "2022-02-26T06:09:28.350156Z",
+   "date": "2022-02-26",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3567,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220226T060915_20220226T060940_042080_050355_rtc"
+   ],
+   "file": "S1_20220226T060928_R008.tif",
+   "vv_db_median": -9.12,
+   "vh_db_median": -16.43
+  },
+  {
+   "datetime": "2022-03-05T06:01:18.170674Z",
+   "date": "2022-03-05",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220305T060105_20220305T060130_042182_0506D2_rtc"
+   ],
+   "file": "S1_20220305T060118_R110.tif",
+   "vv_db_median": -8.04,
+   "vh_db_median": -14.1
+  },
+  {
+   "datetime": "2022-03-06T17:47:41.848490Z",
+   "date": "2022-03-06",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220306T174729_20220306T174754_042204_050795_rtc"
+   ],
+   "file": "S1_20220306T174741_R132.tif",
+   "vv_db_median": -8.41,
+   "vh_db_median": -14.92
+  },
+  {
+   "datetime": "2022-03-10T06:09:28.236126Z",
+   "date": "2022-03-10",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3599,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220310T060915_20220310T060940_042255_050941_rtc"
+   ],
+   "file": "S1_20220310T060928_R008.tif",
+   "vv_db_median": -7.99,
+   "vh_db_median": -14.83
+  },
+  {
+   "datetime": "2022-03-11T17:55:52.440174Z",
+   "date": "2022-03-11",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5526,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220311T175539_20220311T175604_042277_050A06_rtc"
+   ],
+   "file": "S1_20220311T175552_R030.tif",
+   "vv_db_median": -9.53,
+   "vh_db_median": -15.52
+  },
+  {
+   "datetime": "2022-03-17T06:01:18.179397Z",
+   "date": "2022-03-17",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220317T060105_20220317T060130_042357_050CC0_rtc"
+   ],
+   "file": "S1_20220317T060118_R110.tif",
+   "vv_db_median": -8.27,
+   "vh_db_median": -14.27
+  },
+  {
+   "datetime": "2022-03-18T17:47:41.962792Z",
+   "date": "2022-03-18",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220318T174729_20220318T174754_042379_050D84_rtc"
+   ],
+   "file": "S1_20220318T174741_R132.tif",
+   "vv_db_median": -8.48,
+   "vh_db_median": -14.73
+  },
+  {
+   "datetime": "2022-03-22T06:09:28.601921Z",
+   "date": "2022-03-22",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3528,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220322T060916_20220322T060941_042430_050F38_rtc"
+   ],
+   "file": "S1_20220322T060928_R008.tif",
+   "vv_db_median": -9.05,
+   "vh_db_median": -15.53
+  },
+  {
+   "datetime": "2022-03-23T17:55:52.816805Z",
+   "date": "2022-03-23",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5492,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220323T175540_20220323T175605_042452_050FFE_rtc"
+   ],
+   "file": "S1_20220323T175552_R030.tif",
+   "vv_db_median": -10.33,
+   "vh_db_median": -15.87
+  },
+  {
+   "datetime": "2022-03-29T06:01:18.661316Z",
+   "date": "2022-03-29",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220329T060106_20220329T060131_042532_0512B2_rtc"
+   ],
+   "file": "S1_20220329T060118_R110.tif",
+   "vv_db_median": -9.66,
+   "vh_db_median": -15.64
+  },
+  {
+   "datetime": "2022-03-30T17:47:42.142514Z",
+   "date": "2022-03-30",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220330T174729_20220330T174754_042554_05137B_rtc"
+   ],
+   "file": "S1_20220330T174742_R132.tif",
+   "vv_db_median": -8.58,
+   "vh_db_median": -14.7
+  },
+  {
+   "datetime": "2022-04-03T06:09:28.829750Z",
+   "date": "2022-04-03",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3476,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220403T060916_20220403T060941_042605_051528_rtc"
+   ],
+   "file": "S1_20220403T060928_R008.tif",
+   "vv_db_median": -9.6,
+   "vh_db_median": -15.98
+  },
+  {
+   "datetime": "2022-04-04T17:55:52.966430Z",
+   "date": "2022-04-04",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5551,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220404T175540_20220404T175605_042627_0515F2_rtc"
+   ],
+   "file": "S1_20220404T175552_R030.tif",
+   "vv_db_median": -10.53,
+   "vh_db_median": -16.03
+  },
+  {
+   "datetime": "2022-04-10T06:01:18.888592Z",
+   "date": "2022-04-10",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220410T060106_20220410T060131_042707_05189B_rtc"
+   ],
+   "file": "S1_20220410T060118_R110.tif",
+   "vv_db_median": -10.3,
+   "vh_db_median": -16.42
+  },
+  {
+   "datetime": "2022-04-11T17:47:42.496777Z",
+   "date": "2022-04-11",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220411T174729_20220411T174754_042729_05195C_rtc"
+   ],
+   "file": "S1_20220411T174742_R132.tif",
+   "vv_db_median": -9.87,
+   "vh_db_median": -15.47
+  },
+  {
+   "datetime": "2022-04-15T06:09:28.918023Z",
+   "date": "2022-04-15",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.354,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220415T060916_20220415T060941_042780_051B0B_rtc"
+   ],
+   "file": "S1_20220415T060928_R008.tif",
+   "vv_db_median": -10.03,
+   "vh_db_median": -15.85
+  },
+  {
+   "datetime": "2022-04-16T17:55:53.232436Z",
+   "date": "2022-04-16",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5582,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220416T175540_20220416T175605_042802_051BD4_rtc"
+   ],
+   "file": "S1_20220416T175553_R030.tif",
+   "vv_db_median": -10.37,
+   "vh_db_median": -15.67
+  },
+  {
+   "datetime": "2022-04-22T06:01:19.509309Z",
+   "date": "2022-04-22",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220422T060107_20220422T060132_042882_051E71_rtc"
+   ],
+   "file": "S1_20220422T060119_R110.tif",
+   "vv_db_median": -8.92,
+   "vh_db_median": -15.02
+  },
+  {
+   "datetime": "2022-04-23T17:47:43.276772Z",
+   "date": "2022-04-23",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220423T174730_20220423T174755_042904_051F2A_rtc"
+   ],
+   "file": "S1_20220423T174743_R132.tif",
+   "vv_db_median": -8.34,
+   "vh_db_median": -14.42
+  },
+  {
+   "datetime": "2022-04-27T06:09:29.677390Z",
+   "date": "2022-04-27",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3501,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220427T060917_20220427T060942_042955_0520C9_rtc"
+   ],
+   "file": "S1_20220427T060929_R008.tif",
+   "vv_db_median": -9.42,
+   "vh_db_median": -15.5
+  },
+  {
+   "datetime": "2022-04-28T17:55:53.887694Z",
+   "date": "2022-04-28",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5563,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220428T175541_20220428T175606_042977_05218C_rtc"
+   ],
+   "file": "S1_20220428T175553_R030.tif",
+   "vv_db_median": -10.31,
+   "vh_db_median": -15.92
+  },
+  {
+   "datetime": "2022-05-04T06:01:19.633530Z",
+   "date": "2022-05-04",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220504T060107_20220504T060132_043057_05243A_rtc"
+   ],
+   "file": "S1_20220504T060119_R110.tif",
+   "vv_db_median": -9.87,
+   "vh_db_median": -15.87
+  },
+  {
+   "datetime": "2022-05-05T17:47:43.348797Z",
+   "date": "2022-05-05",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220505T174730_20220505T174755_043079_0524F1_rtc"
+   ],
+   "file": "S1_20220505T174743_R132.tif",
+   "vv_db_median": -9.92,
+   "vh_db_median": -15.66
+  },
+  {
+   "datetime": "2022-05-09T06:09:30.193618Z",
+   "date": "2022-05-09",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.36,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220509T060917_20220509T060942_043130_0526A0_rtc"
+   ],
+   "file": "S1_20220509T060930_R008.tif",
+   "vv_db_median": -10.32,
+   "vh_db_median": -16.26
+  },
+  {
+   "datetime": "2022-05-10T17:55:54.479911Z",
+   "date": "2022-05-10",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5571,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220510T175541_20220510T175606_043152_052752_rtc"
+   ],
+   "file": "S1_20220510T175554_R030.tif",
+   "vv_db_median": -10.33,
+   "vh_db_median": -15.83
+  },
+  {
+   "datetime": "2022-05-16T06:01:20.799135Z",
+   "date": "2022-05-16",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220516T060108_20220516T060133_043232_0529BF_rtc"
+   ],
+   "file": "S1_20220516T060120_R110.tif",
+   "vv_db_median": -9.79,
+   "vh_db_median": -15.62
+  },
+  {
+   "datetime": "2022-05-17T17:47:44.159328Z",
+   "date": "2022-05-17",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220517T174731_20220517T174756_043254_052A68_rtc"
+   ],
+   "file": "S1_20220517T174744_R132.tif",
+   "vv_db_median": -9.6,
+   "vh_db_median": -15.2
+  },
+  {
+   "datetime": "2022-05-21T06:09:30.997913Z",
+   "date": "2022-05-21",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3604,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220521T060918_20220521T060943_043305_052BDF_rtc"
+   ],
+   "file": "S1_20220521T060930_R008.tif",
+   "vv_db_median": -9.78,
+   "vh_db_median": -15.71
+  },
+  {
+   "datetime": "2022-05-22T17:55:55.256768Z",
+   "date": "2022-05-22",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5582,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220522T175542_20220522T175607_043327_052C88_rtc"
+   ],
+   "file": "S1_20220522T175555_R030.tif",
+   "vv_db_median": -10.13,
+   "vh_db_median": -15.53
+  },
+  {
+   "datetime": "2022-05-28T06:01:21.558667Z",
+   "date": "2022-05-28",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220528T060109_20220528T060134_043407_052EEE_rtc"
+   ],
+   "file": "S1_20220528T060121_R110.tif",
+   "vv_db_median": -9.73,
+   "vh_db_median": -15.64
+  },
+  {
+   "datetime": "2022-05-29T17:47:45.400626Z",
+   "date": "2022-05-29",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220529T174732_20220529T174757_043429_052F95_rtc"
+   ],
+   "file": "S1_20220529T174745_R132.tif",
+   "vv_db_median": -9.58,
+   "vh_db_median": -15.33
+  },
+  {
+   "datetime": "2022-06-02T06:09:32.105256Z",
+   "date": "2022-06-02",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.353,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220602T060919_20220602T060944_043480_053104_rtc"
+   ],
+   "file": "S1_20220602T060932_R008.tif",
+   "vv_db_median": -9.59,
+   "vh_db_median": -15.64
+  },
+  {
+   "datetime": "2022-06-03T17:55:56.435287Z",
+   "date": "2022-06-03",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5522,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220603T175543_20220603T175608_043502_0531AE_rtc"
+   ],
+   "file": "S1_20220603T175556_R030.tif",
+   "vv_db_median": -10.28,
+   "vh_db_median": -15.75
+  },
+  {
+   "datetime": "2022-06-09T06:01:22.658978Z",
+   "date": "2022-06-09",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220609T060110_20220609T060135_043582_05341A_rtc"
+   ],
+   "file": "S1_20220609T060122_R110.tif",
+   "vv_db_median": -9.03,
+   "vh_db_median": -15.06
+  },
+  {
+   "datetime": "2022-06-10T17:47:46.376204Z",
+   "date": "2022-06-10",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220610T174733_20220610T174758_043604_0534C1_rtc"
+   ],
+   "file": "S1_20220610T174746_R132.tif",
+   "vv_db_median": -9.49,
+   "vh_db_median": -15.3
+  },
+  {
+   "datetime": "2022-06-14T06:09:32.763006Z",
+   "date": "2022-06-14",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3517,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220614T060920_20220614T060945_043655_05363D_rtc"
+   ],
+   "file": "S1_20220614T060932_R008.tif",
+   "vv_db_median": -9.25,
+   "vh_db_median": -15.34
+  },
+  {
+   "datetime": "2022-06-15T17:55:56.844429Z",
+   "date": "2022-06-15",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5642,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220615T175544_20220615T175609_043677_0536EC_rtc"
+   ],
+   "file": "S1_20220615T175556_R030.tif",
+   "vv_db_median": -10.05,
+   "vh_db_median": -15.59
+  },
+  {
+   "datetime": "2022-06-21T06:01:23.352826Z",
+   "date": "2022-06-21",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220621T060110_20220621T060135_043757_053958_rtc"
+   ],
+   "file": "S1_20220621T060123_R110.tif",
+   "vv_db_median": -9.75,
+   "vh_db_median": -15.91
+  },
+  {
+   "datetime": "2022-06-22T17:47:47.051776Z",
+   "date": "2022-06-22",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220622T174734_20220622T174759_043779_053A03_rtc"
+   ],
+   "file": "S1_20220622T174747_R132.tif",
+   "vv_db_median": -9.52,
+   "vh_db_median": -15.6
+  },
+  {
+   "datetime": "2022-06-26T06:09:33.683723Z",
+   "date": "2022-06-26",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3485,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220626T060921_20220626T060946_043830_053B81_rtc"
+   ],
+   "file": "S1_20220626T060933_R008.tif",
+   "vv_db_median": -7.59,
+   "vh_db_median": -13.9
+  },
+  {
+   "datetime": "2022-06-27T17:55:57.892148Z",
+   "date": "2022-06-27",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.558,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220627T175545_20220627T175610_043852_053C2A_rtc"
+   ],
+   "file": "S1_20220627T175557_R030.tif",
+   "vv_db_median": -9.06,
+   "vh_db_median": -15.0
+  },
+  {
+   "datetime": "2022-07-03T06:01:24.032496Z",
+   "date": "2022-07-03",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220703T060111_20220703T060136_043932_053E8B_rtc"
+   ],
+   "file": "S1_20220703T060124_R110.tif",
+   "vv_db_median": -9.5,
+   "vh_db_median": -15.6
+  },
+  {
+   "datetime": "2022-07-04T17:47:47.716672Z",
+   "date": "2022-07-04",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220704T174735_20220704T174800_043954_053F33_rtc"
+   ],
+   "file": "S1_20220704T174747_R132.tif",
+   "vv_db_median": -9.14,
+   "vh_db_median": -15.2
+  },
+  {
+   "datetime": "2022-07-08T06:09:34.247878Z",
+   "date": "2022-07-08",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3541,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220708T060921_20220708T060946_044005_0540AF_rtc"
+   ],
+   "file": "S1_20220708T060934_R008.tif",
+   "vv_db_median": -9.26,
+   "vh_db_median": -15.5
+  },
+  {
+   "datetime": "2022-07-09T17:55:58.525056Z",
+   "date": "2022-07-09",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5551,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220709T175546_20220709T175611_044027_054158_rtc"
+   ],
+   "file": "S1_20220709T175558_R030.tif",
+   "vv_db_median": -9.57,
+   "vh_db_median": -15.08
+  },
+  {
+   "datetime": "2022-07-15T06:01:24.695560Z",
+   "date": "2022-07-15",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220715T060112_20220715T060137_044107_0543C6_rtc"
+   ],
+   "file": "S1_20220715T060124_R110.tif",
+   "vv_db_median": -9.41,
+   "vh_db_median": -15.62
+  },
+  {
+   "datetime": "2022-07-16T17:47:48.491318Z",
+   "date": "2022-07-16",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220716T174735_20220716T174800_044129_05446F_rtc"
+   ],
+   "file": "S1_20220716T174748_R132.tif",
+   "vv_db_median": -9.26,
+   "vh_db_median": -15.1
+  },
+  {
+   "datetime": "2022-07-20T06:09:35.037493Z",
+   "date": "2022-07-20",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3565,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220720T060922_20220720T060947_044180_0545F5_rtc"
+   ],
+   "file": "S1_20220720T060935_R008.tif",
+   "vv_db_median": -9.06,
+   "vh_db_median": -15.39
+  },
+  {
+   "datetime": "2022-07-21T17:55:59.268987Z",
+   "date": "2022-07-21",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.554,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220721T175546_20220721T175611_044202_054694_rtc"
+   ],
+   "file": "S1_20220721T175559_R030.tif",
+   "vv_db_median": -9.66,
+   "vh_db_median": -15.35
+  },
+  {
+   "datetime": "2022-07-27T06:01:25.440645Z",
+   "date": "2022-07-27",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220727T060112_20220727T060137_044282_0548FD_rtc"
+   ],
+   "file": "S1_20220727T060125_R110.tif",
+   "vv_db_median": -9.51,
+   "vh_db_median": -15.92
+  },
+  {
+   "datetime": "2022-07-28T17:47:49.134613Z",
+   "date": "2022-07-28",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220728T174736_20220728T174801_044304_05499D_rtc"
+   ],
+   "file": "S1_20220728T174749_R132.tif",
+   "vv_db_median": -9.47,
+   "vh_db_median": -15.42
+  },
+  {
+   "datetime": "2022-08-01T06:09:35.826406Z",
+   "date": "2022-08-01",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3522,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220801T060923_20220801T060948_044355_054B1A_rtc"
+   ],
+   "file": "S1_20220801T060935_R008.tif",
+   "vv_db_median": -9.32,
+   "vh_db_median": -15.7
+  },
+  {
+   "datetime": "2022-08-02T17:56:00.093073Z",
+   "date": "2022-08-02",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5555,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220802T175547_20220802T175612_044377_054BBE_rtc"
+   ],
+   "file": "S1_20220802T175600_R030.tif",
+   "vv_db_median": -9.68,
+   "vh_db_median": -15.15
+  },
+  {
+   "datetime": "2022-08-08T06:01:26.344037Z",
+   "date": "2022-08-08",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220808T060113_20220808T060138_044457_054E18_rtc"
+   ],
+   "file": "S1_20220808T060126_R110.tif",
+   "vv_db_median": -9.8,
+   "vh_db_median": -15.98
+  },
+  {
+   "datetime": "2022-08-09T17:47:49.995965Z",
+   "date": "2022-08-09",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220809T174737_20220809T174802_044479_054ECC_rtc"
+   ],
+   "file": "S1_20220809T174749_R132.tif",
+   "vv_db_median": -9.64,
+   "vh_db_median": -15.36
+  },
+  {
+   "datetime": "2022-08-13T06:09:36.557292Z",
+   "date": "2022-08-13",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3518,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220813T060924_20220813T060949_044530_055074_rtc"
+   ],
+   "file": "S1_20220813T060936_R008.tif",
+   "vv_db_median": -9.53,
+   "vh_db_median": -15.74
+  },
+  {
+   "datetime": "2022-08-14T17:56:00.824954Z",
+   "date": "2022-08-14",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5584,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220814T175548_20220814T175613_044552_055140_rtc"
+   ],
+   "file": "S1_20220814T175600_R030.tif",
+   "vv_db_median": -10.24,
+   "vh_db_median": -15.82
+  },
+  {
+   "datetime": "2022-08-20T06:01:26.968087Z",
+   "date": "2022-08-20",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220820T060114_20220820T060139_044632_0553ED_rtc"
+   ],
+   "file": "S1_20220820T060126_R110.tif",
+   "vv_db_median": -9.87,
+   "vh_db_median": -16.15
+  },
+  {
+   "datetime": "2022-08-21T17:47:50.618099Z",
+   "date": "2022-08-21",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220821T174738_20220821T174803_044654_0554B0_rtc"
+   ],
+   "file": "S1_20220821T174750_R132.tif",
+   "vv_db_median": -9.53,
+   "vh_db_median": -15.55
+  },
+  {
+   "datetime": "2022-08-25T06:09:36.944857Z",
+   "date": "2022-08-25",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3535,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220825T060924_20220825T060949_044705_055658_rtc"
+   ],
+   "file": "S1_20220825T060936_R008.tif",
+   "vv_db_median": -8.5,
+   "vh_db_median": -14.9
+  },
+  {
+   "datetime": "2022-08-26T17:56:01.218560Z",
+   "date": "2022-08-26",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5621,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220826T175548_20220826T175613_044727_055726_rtc"
+   ],
+   "file": "S1_20220826T175601_R030.tif",
+   "vv_db_median": -10.31,
+   "vh_db_median": -15.98
+  },
+  {
+   "datetime": "2022-09-01T06:01:27.623150Z",
+   "date": "2022-09-01",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220901T060115_20220901T060140_044807_0559D4_rtc"
+   ],
+   "file": "S1_20220901T060127_R110.tif",
+   "vv_db_median": -10.12,
+   "vh_db_median": -16.33
+  },
+  {
+   "datetime": "2022-09-06T06:09:37.942449Z",
+   "date": "2022-09-06",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3489,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220906T060925_20220906T060950_044880_055C4A_rtc"
+   ],
+   "file": "S1_20220906T060937_R008.tif",
+   "vv_db_median": -8.8,
+   "vh_db_median": -15.03
+  },
+  {
+   "datetime": "2022-09-07T17:56:02.093773Z",
+   "date": "2022-09-07",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5509,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220907T175549_20220907T175614_044902_055D09_rtc"
+   ],
+   "file": "S1_20220907T175602_R030.tif",
+   "vv_db_median": -10.42,
+   "vh_db_median": -16.1
+  },
+  {
+   "datetime": "2022-09-13T06:01:28.121165Z",
+   "date": "2022-09-13",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220913T060115_20220913T060140_044982_055FB3_rtc"
+   ],
+   "file": "S1_20220913T060128_R110.tif",
+   "vv_db_median": -10.05,
+   "vh_db_median": -16.24
+  },
+  {
+   "datetime": "2022-09-14T17:47:51.683523Z",
+   "date": "2022-09-14",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220914T174739_20220914T174804_045004_056078_rtc"
+   ],
+   "file": "S1_20220914T174751_R132.tif",
+   "vv_db_median": -8.38,
+   "vh_db_median": -14.59
+  },
+  {
+   "datetime": "2022-09-18T06:09:37.714036Z",
+   "date": "2022-09-18",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3611,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220918T060925_20220918T060950_045055_056227_rtc"
+   ],
+   "file": "S1_20220918T060937_R008.tif",
+   "vv_db_median": -10.52,
+   "vh_db_median": -17.0
+  },
+  {
+   "datetime": "2022-09-19T17:56:01.651500Z",
+   "date": "2022-09-19",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5621,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220919T175549_20220919T175614_045077_0562F2_rtc"
+   ],
+   "file": "S1_20220919T175601_R030.tif",
+   "vv_db_median": -10.66,
+   "vh_db_median": -16.38
+  },
+  {
+   "datetime": "2022-09-25T06:01:27.816279Z",
+   "date": "2022-09-25",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220925T060115_20220925T060140_045157_05659C_rtc"
+   ],
+   "file": "S1_20220925T060127_R110.tif",
+   "vv_db_median": -9.42,
+   "vh_db_median": -15.93
+  },
+  {
+   "datetime": "2022-09-26T17:47:51.666025Z",
+   "date": "2022-09-26",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220926T174739_20220926T174804_045179_05665E_rtc"
+   ],
+   "file": "S1_20220926T174751_R132.tif",
+   "vv_db_median": -9.65,
+   "vh_db_median": -16.01
+  },
+  {
+   "datetime": "2022-09-30T06:09:38.340133Z",
+   "date": "2022-09-30",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3555,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20220930T060925_20220930T060950_045230_056802_rtc"
+   ],
+   "file": "S1_20220930T060938_R008.tif",
+   "vv_db_median": -7.83,
+   "vh_db_median": -14.52
+  },
+  {
+   "datetime": "2022-10-01T17:56:02.496603Z",
+   "date": "2022-10-01",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5515,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221001T175549_20221001T175614_045252_0568CE_rtc"
+   ],
+   "file": "S1_20221001T175602_R030.tif",
+   "vv_db_median": -10.0,
+   "vh_db_median": -16.02
+  },
+  {
+   "datetime": "2022-10-07T06:01:28.256751Z",
+   "date": "2022-10-07",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221007T060115_20221007T060140_045332_056B75_rtc"
+   ],
+   "file": "S1_20221007T060128_R110.tif",
+   "vv_db_median": -9.85,
+   "vh_db_median": -16.35
+  },
+  {
+   "datetime": "2022-10-08T17:47:51.967663Z",
+   "date": "2022-10-08",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221008T174739_20221008T174804_045354_056C38_rtc"
+   ],
+   "file": "S1_20221008T174751_R132.tif",
+   "vv_db_median": -9.81,
+   "vh_db_median": -16.07
+  },
+  {
+   "datetime": "2022-10-12T06:09:38.171408Z",
+   "date": "2022-10-12",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3597,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221012T060925_20221012T060950_045405_056DEA_rtc"
+   ],
+   "file": "S1_20221012T060938_R008.tif",
+   "vv_db_median": -9.8,
+   "vh_db_median": -16.52
+  },
+  {
+   "datetime": "2022-10-13T17:56:02.321753Z",
+   "date": "2022-10-13",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5594,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221013T175549_20221013T175614_045427_056EAC_rtc"
+   ],
+   "file": "S1_20221013T175602_R030.tif",
+   "vv_db_median": -10.41,
+   "vh_db_median": -16.34
+  },
+  {
+   "datetime": "2022-10-19T06:01:28.132802Z",
+   "date": "2022-10-19",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221019T060115_20221019T060140_045507_0570EC_rtc"
+   ],
+   "file": "S1_20221019T060128_R110.tif",
+   "vv_db_median": -9.78,
+   "vh_db_median": -16.21
+  },
+  {
+   "datetime": "2022-10-20T17:47:51.773414Z",
+   "date": "2022-10-20",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221020T174739_20221020T174804_045529_05716D_rtc"
+   ],
+   "file": "S1_20221020T174751_R132.tif",
+   "vv_db_median": -8.84,
+   "vh_db_median": -15.3
+  },
+  {
+   "datetime": "2022-10-24T06:09:38.443871Z",
+   "date": "2022-10-24",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3556,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221024T060925_20221024T060950_045580_057316_rtc"
+   ],
+   "file": "S1_20221024T060938_R008.tif",
+   "vv_db_median": -9.79,
+   "vh_db_median": -16.57
+  },
+  {
+   "datetime": "2022-10-25T17:56:02.622497Z",
+   "date": "2022-10-25",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5581,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221025T175550_20221025T175615_045602_0573DE_rtc"
+   ],
+   "file": "S1_20221025T175602_R030.tif",
+   "vv_db_median": -10.51,
+   "vh_db_median": -16.53
+  },
+  {
+   "datetime": "2022-10-31T06:01:28.286335Z",
+   "date": "2022-10-31",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221031T060115_20221031T060140_045682_057692_rtc"
+   ],
+   "file": "S1_20221031T060128_R110.tif",
+   "vv_db_median": -10.19,
+   "vh_db_median": -16.6
+  },
+  {
+   "datetime": "2022-11-01T17:47:51.672112Z",
+   "date": "2022-11-01",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221101T174739_20221101T174804_045704_05774F_rtc"
+   ],
+   "file": "S1_20221101T174751_R132.tif",
+   "vv_db_median": -9.27,
+   "vh_db_median": -15.83
+  },
+  {
+   "datetime": "2022-11-05T06:09:38.010629Z",
+   "date": "2022-11-05",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.363,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221105T060925_20221105T060950_045755_0578FD_rtc"
+   ],
+   "file": "S1_20221105T060938_R008.tif",
+   "vv_db_median": -7.91,
+   "vh_db_median": -14.95
+  },
+  {
+   "datetime": "2022-11-06T17:56:02.143486Z",
+   "date": "2022-11-06",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5597,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221106T175549_20221106T175614_045777_0579C9_rtc"
+   ],
+   "file": "S1_20221106T175602_R030.tif",
+   "vv_db_median": -9.95,
+   "vh_db_median": -16.29
+  },
+  {
+   "datetime": "2022-11-12T06:01:27.888449Z",
+   "date": "2022-11-12",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221112T060115_20221112T060140_045857_057C78_rtc"
+   ],
+   "file": "S1_20221112T060127_R110.tif",
+   "vv_db_median": -9.56,
+   "vh_db_median": -16.16
+  },
+  {
+   "datetime": "2022-11-13T17:47:51.491552Z",
+   "date": "2022-11-13",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221113T174738_20221113T174803_045879_057D3B_rtc"
+   ],
+   "file": "S1_20221113T174751_R132.tif",
+   "vv_db_median": -9.63,
+   "vh_db_median": -16.02
+  },
+  {
+   "datetime": "2022-11-17T06:09:37.742178Z",
+   "date": "2022-11-17",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3646,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221117T060925_20221117T060950_045930_057EE2_rtc"
+   ],
+   "file": "S1_20221117T060937_R008.tif",
+   "vv_db_median": -8.09,
+   "vh_db_median": -15.39
+  },
+  {
+   "datetime": "2022-11-18T17:56:02.045984Z",
+   "date": "2022-11-18",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5511,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221118T175549_20221118T175614_045952_057FAE_rtc"
+   ],
+   "file": "S1_20221118T175602_R030.tif",
+   "vv_db_median": -9.11,
+   "vh_db_median": -15.57
+  },
+  {
+   "datetime": "2022-11-24T06:01:28.178986Z",
+   "date": "2022-11-24",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221124T060115_20221124T060140_046032_05825E_rtc"
+   ],
+   "file": "S1_20221124T060128_R110.tif",
+   "vv_db_median": -8.17,
+   "vh_db_median": -14.86
+  },
+  {
+   "datetime": "2022-11-25T17:47:51.641188Z",
+   "date": "2022-11-25",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221125T174739_20221125T174804_046054_058322_rtc"
+   ],
+   "file": "S1_20221125T174751_R132.tif",
+   "vv_db_median": -7.8,
+   "vh_db_median": -14.3
+  },
+  {
+   "datetime": "2022-11-29T06:09:37.532950Z",
+   "date": "2022-11-29",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3567,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221129T060925_20221129T060950_046105_0584D5_rtc"
+   ],
+   "file": "S1_20221129T060937_R008.tif",
+   "vv_db_median": -7.67,
+   "vh_db_median": -14.77
+  },
+  {
+   "datetime": "2022-11-30T17:56:01.385872Z",
+   "date": "2022-11-30",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5544,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221130T175548_20221130T175613_046127_0585A1_rtc"
+   ],
+   "file": "S1_20221130T175601_R030.tif",
+   "vv_db_median": -9.27,
+   "vh_db_median": -15.62
+  },
+  {
+   "datetime": "2022-12-06T06:01:27.403231Z",
+   "date": "2022-12-06",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221206T060114_20221206T060139_046207_058859_rtc"
+   ],
+   "file": "S1_20221206T060127_R110.tif",
+   "vv_db_median": -8.94,
+   "vh_db_median": -15.73
+  },
+  {
+   "datetime": "2022-12-07T17:47:50.925201Z",
+   "date": "2022-12-07",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221207T174738_20221207T174803_046229_05891E_rtc"
+   ],
+   "file": "S1_20221207T174750_R132.tif",
+   "vv_db_median": -8.88,
+   "vh_db_median": -15.72
+  },
+  {
+   "datetime": "2022-12-11T06:09:37.054167Z",
+   "date": "2022-12-11",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3529,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221211T060924_20221211T060949_046280_058ACE_rtc"
+   ],
+   "file": "S1_20221211T060937_R008.tif",
+   "vv_db_median": -9.48,
+   "vh_db_median": -16.87
+  },
+  {
+   "datetime": "2022-12-12T17:56:00.997847Z",
+   "date": "2022-12-12",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.553,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221212T175548_20221212T175613_046302_058B97_rtc"
+   ],
+   "file": "S1_20221212T175600_R030.tif",
+   "vv_db_median": -9.03,
+   "vh_db_median": -15.36
+  },
+  {
+   "datetime": "2022-12-18T06:01:26.563475Z",
+   "date": "2022-12-18",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221218T060114_20221218T060139_046382_058E57_rtc"
+   ],
+   "file": "S1_20221218T060126_R110.tif",
+   "vv_db_median": -8.37,
+   "vh_db_median": -15.04
+  },
+  {
+   "datetime": "2022-12-19T17:47:50.061451Z",
+   "date": "2022-12-19",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221219T174737_20221219T174802_046404_058F1B_rtc"
+   ],
+   "file": "S1_20221219T174750_R132.tif",
+   "vv_db_median": -8.12,
+   "vh_db_median": -14.9
+  },
+  {
+   "datetime": "2022-12-23T06:09:36.194897Z",
+   "date": "2022-12-23",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 8,
+   "orbit_state": "descending",
+   "coverage": 0.3574,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221223T060923_20221223T060948_046455_0590C7_rtc"
+   ],
+   "file": "S1_20221223T060936_R008.tif",
+   "vv_db_median": -7.7,
+   "vh_db_median": -14.75
+  },
+  {
+   "datetime": "2022-12-24T17:56:00.315003Z",
+   "date": "2022-12-24",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 30,
+   "orbit_state": "ascending",
+   "coverage": 0.5568,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221224T175547_20221224T175612_046477_059193_rtc"
+   ],
+   "file": "S1_20221224T175600_R030.tif",
+   "vv_db_median": -9.13,
+   "vh_db_median": -15.64
+  },
+  {
+   "datetime": "2022-12-30T06:01:26.002639Z",
+   "date": "2022-12-30",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 110,
+   "orbit_state": "descending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221230T060113_20221230T060138_046557_05943C_rtc"
+   ],
+   "file": "S1_20221230T060126_R110.tif",
+   "vv_db_median": -8.11,
+   "vh_db_median": -14.58
+  },
+  {
+   "datetime": "2022-12-31T17:47:49.589488Z",
+   "date": "2022-12-31",
+   "platform": "SENTINEL-1A",
+   "relative_orbit": 132,
+   "orbit_state": "ascending",
+   "coverage": 1.0,
+   "incidence_angle": null,
+   "n_slices": 1,
+   "item_ids": [
+    "S1A_IW_GRDH_1SDV_20221231T174737_20221231T174802_046579_059500_rtc"
+   ],
+   "file": "S1_20221231T174749_R132.tif",
+   "vv_db_median": -8.18,
+   "vh_db_median": -14.97
+  }
+ ],
+ "dropped": []
+}
