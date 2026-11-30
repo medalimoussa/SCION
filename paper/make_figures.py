@@ -91,38 +91,53 @@ def gain_boot(E, base, test, k, rng, seeds=None):
 
 # ------------------------------------------------------------------------------------------------- figures
 def fig_kcurve():
-    """Test MAE vs the number of clear S2 dates, one panel per site."""
-    fig, axes = plt.subplots(len(SITES), 1, figsize=(COL_W, 1.2 + 0.8 * len(SITES)), sharex=True)
+    """Test MAE vs the number of clear S2 dates: one row per site, models trained with date dropout (left) and without
+    (right, dashed). Open markers: k < 12 without date dropout, outside the training conditions. Each panel has its
+    own y-scale, so that the comparison within each training regime stays readable."""
+    from matplotlib.ticker import MaxNLocator
     arms = [("s2_nodrop", "S2 only, no dropout", C_S2, "--", "o"),
             ("s1branch_nodrop", "SCION, no dropout", C_S1, "--", "s"),
             ("s2", "S2 only, date dropout", C_S2, "-", "o"),
             ("s1branch", "SCION, date dropout", C_S1, "-", "s"),
             ("early_drop", "Early fusion, date dropout", C_EARLY, "-", "^")]
-    for ax, site in zip(axes, SITES):
+    layer = {"early_drop": 0, "s2": 1, "s2_nodrop": 1, "s1branch": 2, "s1branch_nodrop": 2}  # SCION drawn on top
+    fig, axes = plt.subplots(len(SITES), 2, figsize=(COL_W, 3.475), sharex=True, layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.02, h_pad=0.03, wspace=0.06, hspace=0.04)
+    ks = np.array(KS)
+    for r, site in enumerate(SITES):
         E = evals(site)
         for arm, lab, col, ls, mk in arms:
             seeds = sorted(s for a, s in E if a == arm)
             if not seeds:
                 continue
             M = np.array([[mae_k(E[(arm, s)], k) for k in KS] for s in seeds])
-            ax.plot(KS, M.mean(0), ls=ls, color=col, marker=mk, ms=3.6, mfc="white" if ls == "--" else col, mew=1.0,
-                    label=f"{lab} ({len(seeds)} seed{'s' if len(seeds) > 1 else ''})", zorder=3)
+            m = M.mean(0)
+            drop = ls == "-"
+            ax, z = axes[r, 0 if drop else 1], layer[arm]
             if len(seeds) > 1:
-                ax.fill_between(KS, M.min(0), M.max(0), color=col, alpha=0.13, lw=0, zorder=1)
-        ax.set_xscale("log", base=2)
-        ax.set_xticks(KS)
-        ax.set_xticklabels([str(k) for k in KS])
-        ax.set_ylabel("Test MAE (m)")
-        ax.text(0.98, 0.95, NAME[site], transform=ax.transAxes, ha="right", va="top", fontweight="bold")
-        ax.minorticks_off()
-    axes[-1].set_xlabel("Number of clear Sentinel-2 dates at test time, $k$")
+                ax.fill_between(ks, M.min(0), M.max(0), color=col, alpha=0.13, lw=0, zorder=1)
+            ax.plot(ks, m, ls=ls, color=col, zorder=3 + z)
+            inside = drop | (ks == 12)  # without date dropout, only k = 12 matches the training conditions
+            ax.plot(ks[inside], m[inside], ls="none", marker=mk, ms=3.6, color=col, mew=1.0, zorder=6 + z)
+            ax.plot(ks[~inside], m[~inside], ls="none", marker=mk, ms=3.6, color=col, mfc="white", mew=1.0,
+                    zorder=6 + z)
+        for ax in axes[r]:
+            ax.set_xscale("log", base=2)
+            ax.set_xticks(KS)
+            ax.set_xticklabels([str(k) for k in KS])
+            ax.minorticks_off()
+            ax.grid(axis="x", visible=False)
+            ax.yaxis.set_major_locator(MaxNLocator(nbins=4, steps=[1, 2, 2.5, 5, 10]))
+        axes[r, 1].text(0.97, 0.95, NAME[site], transform=axes[r, 1].transAxes, ha="right", va="top",
+                        fontweight="bold")
+    axes[0, 0].set_title("With date dropout", pad=3)
+    axes[0, 1].set_title("Without date dropout", pad=3)
+    fig.supylabel("Test MAE (m)", fontsize=8.5)
+    fig.supxlabel("Number of clear Sentinel-2 dates at test time, $k$", fontsize=8.5)
     hs = [Line2D([], [], color=C_S2, marker="o", ms=3.6, label="S2 only"),
           Line2D([], [], color=C_S1, marker="s", ms=3.6, label="SCION"),
-          Line2D([], [], color=C_EARLY, marker="^", ms=3.6, label="Early fusion"),
-          Line2D([], [], color=INK2, ls="-", label="date dropout"),
-          Line2D([], [], color=INK2, ls="--", marker="o", ms=3.6, mfc="white", label="no dropout")]
-    fig.tight_layout(h_pad=0.6, rect=(0, 0, 1, 1 - 0.41 / fig.get_figheight()))  # room for the legend
-    fig.legend(handles=hs, loc="upper center", ncol=3, bbox_to_anchor=(0.5, 1.0), handlelength=2.0, columnspacing=0.9,
+          Line2D([], [], color=C_EARLY, marker="^", ms=3.6, label="Early fusion")]
+    fig.legend(handles=hs, loc="outside upper center", ncol=3, handlelength=2.0, columnspacing=1.2,
                handletextpad=0.4)
     save(fig, "kcurve")
 
